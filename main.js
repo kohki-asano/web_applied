@@ -29,6 +29,13 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+// タイトルとゲームオーバーでは、クリックでも始められる
+canvas.addEventListener("pointerdown", () => {
+  if (gameState === "title" || gameState === "gameover") {
+    startGame();
+  }
+});
+
 function update(dt) {
   if (gameState !== "play") {
     return;                 // プレイ中でなければ、動かさない
@@ -69,7 +76,8 @@ function draw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   drawStage();
   if (gameState === "title") {
-    drawMessage("my game", "Enter で始める");
+    drawMessage("my game", "Enter かクリックで始める");
+    drawAim();
     return;                 // タイトルでは、敵とプレイヤーは描かない
   }
   drawEnemies();
@@ -79,8 +87,9 @@ function draw() {
     drawMessage("PAUSE", "P でつづける");
   }
     if (gameState === "gameover") {
-    drawMessage("GAME OVER", "Enter でもう一度");
+    drawMessage("GAME OVER", "SCORE " + score + "　Enter かクリックでもう一度");
   }
+  drawAim();
 }
 
 let last = performance.now();
