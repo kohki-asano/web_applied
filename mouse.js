@@ -6,7 +6,6 @@ canvas.addEventListener("pointermove", (e) => {
   const rect = canvas.getBoundingClientRect();   // canvas が、ページのどこにあるか
   mouse.x = e.clientX - rect.left;               // canvas の左上からの位置に直す
   mouse.y = e.clientY - rect.top;
-  
 });
 
 // 照準を描く（★ main.js の draw から呼ばれる）
