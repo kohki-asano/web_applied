@@ -1,10 +1,10 @@
 // プレイヤー：決まった数・今の値・キー・動き・描き方
 
-const GRAVITY = 2000;
-const JUMP_SPEED = 700;
-const MOVE_SPEED = 240;
+const GRAVITY = 400;
+const JUMP_SPEED = 300;
+const MOVE_SPEED = 120;
 const MAX_JUMPS = 2;          // 地面を離れてから跳べる回数（2段ジャンプ）
-const FALL_GRAVITY_RATE = 2;  // 落ちるときは、重力を何倍にするか
+const FALL_GRAVITY_RATE = 3;  // 落ちるときは、重力を何倍にするか
 const MAX_HP = 3;             // HP の最大
 const HIT_TIME = 1;           // 当たってから、当たらない時間（秒）
 
