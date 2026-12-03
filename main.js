@@ -86,6 +86,7 @@ function draw() {
   drawEnemies();
   drawBars();
   drawPlayer();
+  drawCannon();
   drawHud();
   if (gameState === "pause") {
     drawMessage("PAUSE", "P でつづける");
