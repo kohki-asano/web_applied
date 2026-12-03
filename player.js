@@ -58,6 +58,19 @@ function collideWithFloor() {
   }
 }
 
+function collideWithWall() {
+  if (player.x > 640 - player.w)
+  {
+    player.x = 640 - player.w;
+    player.vx = 0;
+  }
+  if (player.x < 0)
+  {
+    player.x = 0;
+    player.vx = 0;
+  }
+}
+
 // 状態を決める関数（状態を決めるのは、この関数だけ）
 function decideState() {
   if (!player.isGrounded) {   // 空中にいて
@@ -104,6 +117,7 @@ function updatePlayer(dt) {
   player.vy = player.vy + g * dt;
   player.y = player.y + player.vy * dt;
   collideWithFloor();
+  collideWithWall();
  
   // 動かし終わったら、今の状態を決める。状態が変わったら、コマを最初に戻す
   const newState = decideState();
