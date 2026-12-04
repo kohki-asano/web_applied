@@ -6,6 +6,7 @@ function resetGame() {
   resetPlayer();
   resetEnemies();
   resetBars();
+  resetLeaf();
   score = 0;
 }
  
@@ -47,6 +48,7 @@ function update(dt) {
   updateEnemies(dt);
   collideWithEnemies(prevBottom);
   updateBars(dt);
+  updateLeaves(dt);
   collideWithBars();
   if (player.hp <= 0) {
     gameState = "gameover";
@@ -85,6 +87,7 @@ function draw() {
   }
   drawEnemies();
   drawBars();
+  drawLeaves();
   drawPlayer();
   drawCannon();
   drawHud();
