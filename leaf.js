@@ -29,6 +29,6 @@ function drawLeaves()
 {
     ctx.fillStyle = "#24982e";
     for (const Leaf of Leaves) {
-        ctx.fillRect(Leaf.x - 5, Leaf.y - 2.5, 10, 5);
+        ctx.fillRect(Leaf.x - 5, Leaf.y - 1, 10, 2);
     }
 }
