@@ -8,6 +8,7 @@ function resetGame() {
   resetBars();
   resetLeaf();
   resetBullets();
+  resetChasers();
   score = 0;
 }
  
@@ -53,6 +54,8 @@ function update(dt) {
   collideWithBars();
   updateBullets(dt);
   collideBullets();
+  updateChasers(dt);
+  collideWithChasers();
   if (player.hp <= 0) {
     gameState = "gameover";
   }
@@ -94,6 +97,7 @@ function draw() {
   drawPlayer();
   drawCannon();
   drawBullets();
+  drawChasers();
   drawHud();
   if (gameState === "pause") {
     drawMessage("PAUSE", "P でつづける");
