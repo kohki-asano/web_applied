@@ -1,4 +1,9 @@
 const MAX_ENEMIES = 6;   // 敵は、同時にこの数まで
+const SPARK_COUNT = 14;     // [火花]
+const SPARK_LIFE = 0.4;     // [火花]
+
+let sparks;         // [火花]
+sparks = [];        // [火花]
 
 function createEnemy(x, y, vx) {
   return { x: x, y: floor.y - 32 - y, w: 32, h: 32, vx: vx, alive: true, moveTimer: 0, move: true };
@@ -61,6 +66,28 @@ function updateEnemies(dt) {
 
   }
 }
+
+function addSparks(x, y) {                        // [火花]
+  for (let i = 0; i < SPARK_COUNT; i++) {         // [火花]
+    sparks.push({                                 // [火花]
+      x: x, y: y,                                 // [火花]
+      vx: (Math.random() * 2 - 1) * 260,          // [火花] 左右にばらばら
+      vy: -60 - Math.random() * 300,              // [火花] 上へばらばら
+      life: SPARK_LIFE,                           // [火花]
+    });                                           // [火花]
+  }                                               // [火花]
+}                                                 // [火花]
+
+function updateEffects(dt)
+{
+    for (const s of sparks) {                     // [火花]
+      s.vy += GRAVITY * 0.5 * dt;                 // [火花]
+      s.x += s.vx * dt;                           // [火花]
+      s.y += s.vy * dt;                           // [火花]
+      s.life -= dt;                               // [火花]
+    }                                             // [火花]
+    sparks = sparks.filter((s) => s.life > 0);    // [火花]
+}
  
 // プレイヤーとぶつかったとき：上から落ちてきたときだけ、敵を倒す
 function collideWithEnemies(prevBottom) {
@@ -70,6 +97,7 @@ function collideWithEnemies(prevBottom) {
       player.vy = -JUMP_SPEED * 2 / 3;    // 踏んだら、少し跳ねる
       player.y -= 3;                  //重なり対策
       score = score + 1;              // 点数を足す（★ main.js の score を書き換える）
+      addSparks(player.x, player.y+3);
     }else if (aabb(player, enemy) && player.hitTimer <= 0) {
       player.hp = player.hp - 1;      // 横から当たった：HP を減らす（★ player.js の値を書き換える）
       player.hitTimer = HIT_TIME;     // しばらく当たらない
@@ -86,4 +114,11 @@ function drawEnemies() {
   }
   ctx.fillStyle = "#e8eeff";
   ctx.fillText("敵 = " + enemies.length, 10, 40);
+  
+  ctx.fillStyle = "#ffd166";                    // [火花]
+  for (const s of sparks) {                     // [火花]
+    ctx.globalAlpha = s.life / SPARK_LIFE;      // [火花]
+    ctx.fillRect(s.x - 2, s.y - 2, 4, 4);       // [火花]
+  }                                             // [火花]
+  ctx.globalAlpha = 1;                          // [火花]
 }
