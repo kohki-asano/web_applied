@@ -38,11 +38,11 @@ function shoot() {
   }
   const pcx = player.x + player.w / 2;
   const pcy = player.y + player.h / 2;
-  for(let i = -1; i < 2; i++)
-  {
   const tipX = pcx + Math.cos(player.aim) * 28;   // 砲身の先（９-６の長さ 28）
   const tipY = pcy + Math.sin(player.aim) * 28;
-  bullets.push(createBullet(tipX, tipY, player.aim + (i * Math.PI * SPREAD / 180)));
+  for(let i = -1; i < 2; i++)
+  {
+     bullets.push(createBullet(tipX, tipY, player.aim + (i * Math.PI * SPREAD / 180)));
   }
   shootTimer = SHOOT_TIME;
 }
