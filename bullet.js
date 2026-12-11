@@ -4,8 +4,9 @@
 // どう描くか：drawBullets
 
 const BULLET_SPEED = 500;     // 弾の速さ（px/秒）
-const BULLET_SIZE = 8;
+const BULLET_SIZE = 5;
 const SHOOT_TIME = 0.25;      // 次に撃てるまでの時間（秒）
+const SPREAD = 5;// 拡散の角度（弾ごとに〇度空ける）
 
 // ① 作る：中心の位置と、向き（角度）から弾を作る
 function createBullet(cx, cy, angle) {
@@ -37,9 +38,12 @@ function shoot() {
   }
   const pcx = player.x + player.w / 2;
   const pcy = player.y + player.h / 2;
+  for(let i = -1; i < 2; i++)
+  {
   const tipX = pcx + Math.cos(player.aim) * 28;   // 砲身の先（９-６の長さ 28）
   const tipY = pcy + Math.sin(player.aim) * 28;
-  bullets.push(createBullet(tipX, tipY, player.aim));
+  bullets.push(createBullet(tipX, tipY, player.aim + (i * Math.PI * SPREAD / 180)));
+  }
   shootTimer = SHOOT_TIME;
 }
 
