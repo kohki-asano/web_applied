@@ -62,7 +62,7 @@ function updateBullets(dt) {
   for (const b of bullets) {
     b.x = b.x + b.vx * dt;
     b.y = b.y + b.vy * dt;
-    if (b.x < -20 || b.x > canvas.width + 20 || b.y < -20 || b.y > canvas.height + 20) {
+    if (b.x < -20 || b.x > STAGE_W - canvas.width + 20 || b.y < -20 || b.y > canvas.height + 20) {
       b.alive = false;   // 画面の外
     }
   }

@@ -46,6 +46,7 @@ function update(dt) {
   }
   const prevBottom = player.y + player.h;   // 動かす前（前の回）の、プレイヤーの下の辺
   updatePlayer(dt);
+  updateCamera();           // １１-５
   spawnEnemies(dt);
   updateEnemies(dt);
   collideWithEnemies(prevBottom);
@@ -86,19 +87,26 @@ function drawHud() {
 
 function draw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  ctx.save();                    // ここから下は、ステージの位置で描く（１１-５）
+  ctx.translate(-camera.x, 0);
   drawStage();
-  if (gameState === "title") {
-    drawMessage("JUMP CLIMB", "Enter かクリックで始める");
-    drawAim();
-    return;                 // タイトルでは、敵とプレイヤーは描かない
+  if (gameState !== "title") {
+    drawLeaves();
+    drawEnemies();
+    drawBars();               // ９-５
+    drawChasers();            // １０-６
+    drawPlayer();
+    drawCannon();             // ９-６
+    drawBullets();            // １０-５
   }
-  drawEnemies();
-  drawBars();
-  drawLeaves();
-  drawPlayer();
-  drawCannon();
-  drawBullets();
-  drawChasers();
+  ctx.restore();                 // ここから下は、画面の位置で描く（１１-５）
+ 
+  if (gameState === "title") {
+    drawMessage("my game", "Enter かクリックで始める");
+    drawAim();
+    return;
+  }
   drawHud();
   if (gameState === "pause") {
     drawMessage("PAUSE", "P でつづける");
