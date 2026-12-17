@@ -1,4 +1,4 @@
-let gameState = "title";   // ゲーム全体の状態："title"・"play"・"pause"（このあと "gameover" も足す）
+let gameState = "title";   // "title"・"play"・"pause"・"gameover"（８-２）・"clear"（１１-６）
 let score = 0;             // 点数
 
 // ゲームを最初の値に戻す（後から足す値も、ここに足す）
@@ -20,7 +20,7 @@ function startGame() {
 
 // ゲーム全体のキーボードイベント処理
 document.addEventListener("keydown", (e) => {
-   if (e.code === "Enter" && (gameState === "title" || gameState === "gameover")) {
+  if (e.code === "Enter" && (gameState === "title" || gameState === "gameover" || gameState === "clear")) {
     startGame();
     gameState = "play";
   }
@@ -35,7 +35,7 @@ document.addEventListener("keydown", (e) => {
 
 // タイトルとゲームオーバーでは、クリックでも始められる
 canvas.addEventListener("pointerdown", () => {
-  if (gameState === "title" || gameState === "gameover") {
+  if (gameState === "title" || gameState === "gameover" || gameState === "clear") {
     startGame();
   }
 });
@@ -60,6 +60,13 @@ function update(dt) {
   updateEffects(dt);
   if (player.hp <= 0) {
     gameState = "gameover";
+  }
+  // ゴールの場所 goal を、goalOf() で出す（１１-６）
+  const goal = goalOf();
+  // もし goal があって、プレイヤーと goal が重なっていれば（aabb）
+  if (goal && aabb(player, goal)) {
+    // gameState を "clear" にする
+    gameState = "clear";
   }
 }
 
@@ -111,8 +118,11 @@ function draw() {
   if (gameState === "pause") {
     drawMessage("PAUSE", "P でつづける");
   }
-    if (gameState === "gameover") {
+  if (gameState === "gameover") {
     drawMessage("GAME OVER", "SCORE " + score + "　Enter かクリックでもう一度");
+  }
+  if (gameState === "clear") {
+    drawMessage("STAGE CLEAR", "SCORE " + score + "　Enter かクリックでもう一度");   // １１-６
   }
   drawAim();
 }
