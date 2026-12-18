@@ -17,9 +17,9 @@ let nextSpawn = 2;    // 次の敵を出すまでの時間（秒）
 // 最初の敵を入れ直す（★ main.js の resetGame から呼ばれる）
 function resetEnemies() {
   enemies = [];
-  enemies.push(createEnemy(200, 0, 80));
-  enemies.push(createEnemy(380, 20, -120));
-  enemies.push(createEnemy(540, 40, 60));
+  enemies.push(createEnemy(700, 0, 80));
+  enemies.push(createEnemy(880, 20, -120));
+  enemies.push(createEnemy(1040, 40, 60));
   spawnTimer = 0;
   nextSpawn = 2;
 }
@@ -31,9 +31,9 @@ function spawnEnemies(dt) {
     if (enemies.length < MAX_ENEMIES) {
       // 左の端か右の端か、くじで決める
       if (Math.random() < 0.5) {
-        enemies.push(createEnemy(0, 40 + Math.random() * 80, 100));                    // 左の端から、右へ
+        enemies.push(createEnemy(500, 40 + Math.random() * 80, 100));                    // 左の端から、右へ
       } else {
-        enemies.push(createEnemy(canvas.width - 32, Math.random() * 80, -100));   // 右の端から、左へ
+        enemies.push(createEnemy(800, Math.random() * 80, -100));   // 右の端から、左へ
       }
     }
     spawnTimer = 0;
